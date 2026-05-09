@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PurposeOS — Monday Protocol</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <audio id="alarmSound" preload="auto">
+    <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" type="audio/ogg">
+  </audio>
+
+  <div id="loader">
+    <div class="loader-core"></div>
+    <h1>PurposeOS</h1>
+    <p id="loaderLine">PurposeOS Initializing...</p>
+  </div>
+
+<aside class="sidebar">
+  <div class="brand">
+    <span class="brand-mark"></span>
+    <div>
+      <h2>PurposeOS</h2>
+      <small>Monday Protocol</small>
+    </div>
+  </div>
+  <a href="index.html">Dashboard</a>
+  <a href="schedule.html">Schedule</a>
+  <a href="mentor.html">Mentor</a>
+  <a href="library.html">Library</a>
+  <a href="learning.html">Learning Hub</a>
+  <a href="stats.html">Stats</a>
+  <a href="journal.html">Journal</a>
+  <a href="vision.html">Vision</a>
+  <button id="notifyBtn">Enable Notifications</button>
+  <button id="soundBtn">Sound: Off</button>
+</aside>
+
+  <main class="app">
+    <section class="hero" id="dashboard">
+      <div class="hero-left">
+        <p class="eyebrow">Week Starts Monday</p>
+        <h1>Welcome Back, Builder.</h1>
+        <p class="sub">Your discipline week begins on Monday. Every mission, streak and heatmap follows the Monday protocol.</p>
+        <div class="hero-actions">
+          <button id="lockMode">Enter Lock-In Mode</button>
+          <button class="ghost" id="completeCurrent">Complete Current Mission</button>
+        </div>
+      </div>
+
+      <div class="status-card glass">
+        <p class="eyebrow">Live Protocol</p>
+        <h2 id="clock">00:00:00</h2>
+        <p class="current-label">Current Mission</p>
+        <h3 id="currentTask">Scanning...</h3>
+        <p id="taskMentor">The system is watching.</p>
+        <div class="progress"><span id="dailyBar"></span></div>
+        <small><span id="dailyPercent">0</span>% of today conquered</small>
+      </div>
+    </section>
+
+    <section class="grid-stats">
+      <div class="glass stat"><span>XP</span><strong id="xp">0</strong></div>
+      <div class="glass stat"><span>Level</span><strong id="level">1</strong></div>
+      <div class="glass stat"><span>Rank</span><strong id="rank">Lost</strong></div>
+      <div class="glass stat"><span>Streak</span><strong id="streak">0</strong></div>
+    </section>
+
+    <section class="section">
+      <div class="mentor glass">
+        <div>
+          <p class="eyebrow">Mentor Signal</p>
+          <h2 id="mentorQuote">Your future is watching.</h2>
+          <p id="builderStatus">Builder Status: Awaiting proof.</p>
+        </div>
+        <button id="newMentor">Speak</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <p>Today</p>
+        <h2>Active Missions</h2>
+        <span id="nextCountdown">Calculating next mission...</span>
+      </div>
+      <div id="scheduleList" class="timeline compact"></div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <div id="focusOverlay">
+    <button id="exitFocus">Exit</button>
+    <h1>LOCK-IN MODE</h1>
+    <p id="focusLine">One mission. No noise.</p>
+    <div id="focusTimer">25:00</div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

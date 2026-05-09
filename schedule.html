@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PurposeOS — Monday Protocol</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <audio id="alarmSound" preload="auto">
+    <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" type="audio/ogg">
+  </audio>
+
+<aside class="sidebar">
+  <div class="brand">
+    <span class="brand-mark"></span>
+    <div>
+      <h2>PurposeOS</h2>
+      <small>Monday Protocol</small>
+    </div>
+  </div>
+  <a href="index.html">Dashboard</a>
+  <a href="schedule.html">Schedule</a>
+  <a href="mentor.html">Mentor</a>
+  <a href="library.html">Library</a>
+  <a href="learning.html">Learning Hub</a>
+  <a href="stats.html">Stats</a>
+  <a href="journal.html">Journal</a>
+  <a href="vision.html">Vision</a>
+  <button id="notifyBtn">Enable Notifications</button>
+  <button id="soundBtn">Sound: Off</button>
+</aside>
+
+  <main class="app">
+    <section class="page-head">
+      <p class="eyebrow">Monday to Sunday</p>
+      <h1>Mission Schedule</h1>
+      <p class="sub">Your week starts every Monday. Keep the same protocol daily until the system becomes your identity.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <p>Live Timeline</p>
+        <h2>Today’s Protocol</h2>
+        <span id="nextCountdown">Calculating next mission...</span>
+      </div>
+      <div id="scheduleList" class="timeline"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <p>Monday Week</p>
+        <h2>Weekly View</h2>
+      </div>
+      <div id="weekGrid" class="week-grid"></div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <div id="focusOverlay">
+    <button id="exitFocus">Exit</button>
+    <h1>LOCK-IN MODE</h1>
+    <p id="focusLine">One mission. No noise.</p>
+    <div id="focusTimer">25:00</div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
