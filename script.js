@@ -9,7 +9,30 @@ let state = JSON.parse(localStorage.getItem(storeKey)) || {
 const ranks = ["Lost","Builder","Focused","Disciplined","Relentless","Purpose Driven","Elite"];
 let currentTaskId = null;
 let notifiedTaskId = null;
-let soundOn = false;
+
+let soundOn = localStorage.getItem("purposeSoundOn") === "true";
+let audioUnlocked = false;
+
+function updateSoundButton(){
+  const btn = document.querySelector("#soundBtn");
+  if(btn) btn.textContent = `Sound: ${soundOn ? "On" : "Off"}`;
+}
+
+function unlockAudio(){
+  const a = document.querySelector("#alarmSound");
+  if(!a) return;
+  a.volume = 0.9;
+  a.muted = false;
+  a.play().then(() => {
+    a.pause();
+    a.currentTime = 0;
+    audioUnlocked = true;
+    localStorage.setItem("purposeAudioUnlocked", "true");
+  }).catch(() => {
+    audioUnlocked = false;
+  });
+}
+
 
 function save(){ localStorage.setItem(storeKey, JSON.stringify(state)); }
 function exists(s){ return document.querySelector(s); }
@@ -116,7 +139,11 @@ function playAlarm(){
   if(!soundOn || !exists("#alarmSound")) return;
   const a = $("#alarmSound");
   a.currentTime = 0;
-  a.play().catch(()=>{});
+  a.volume = 0.9;
+  a.muted = false;
+  a.play().catch(() => {
+    toast("Tap Sound: On once. Your browser blocked autoplay until interaction.");
+  });
 }
 
 function renderSchedule(){
@@ -308,16 +335,34 @@ if(exists("#notifyBtn")){
       toast("Notifications not supported on this browser.");
       return;
     }
+
+    if(location.protocol !== "https:" && location.hostname !== "localhost"){
+      toast("Notifications need HTTPS hosting.");
+      return;
+    }
+
     const res = await Notification.requestPermission();
-    toast(res === "granted" ? "Notifications enabled." : "Notifications blocked.");
+
+    if(res === "granted"){
+      toast("Notifications enabled. Keep this page open for mission alerts.");
+      new Notification("PurposeOS is active", {
+        body: "Mission alerts are ready while this page is open.",
+        icon: "icons/icon-192.svg"
+      });
+    } else {
+      toast("Notifications blocked. Enable them in browser site settings.");
+    }
   };
 }
 
 if(exists("#soundBtn")){
+  updateSoundButton();
   $("#soundBtn").onclick = ()=>{
     soundOn = !soundOn;
-    $("#soundBtn").textContent = `Sound: ${soundOn ? "On" : "Off"}`;
-    toast(soundOn ? "Sound protocol active." : "Sound protocol muted.");
+    localStorage.setItem("purposeSoundOn", soundOn ? "true" : "false");
+    updateSoundButton();
+    unlockAudio();
+    toast(soundOn ? "Sound protocol active. Audio unlocked." : "Sound protocol muted.");
   };
 }
 
@@ -351,6 +396,7 @@ if(exists("#videoSearch")){
 
 loader();
 particles();
+updateSoundButton();
 renderSchedule();
 renderWeekGrid();
 renderBooks();

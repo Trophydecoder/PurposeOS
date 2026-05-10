@@ -20,3 +20,17 @@ Important:
 - Alarm/sound only works after clicking "Sound: Off" to turn it on.
 - Some mobile browsers block sound until the user taps the page.
 - Book links are legal free read/search links.
+
+
+Notification + Sound Fix
+========================
+1. Host on HTTPS.
+2. Open the site.
+3. Tap Enable Notifications.
+4. Tap Sound: Off once to turn it on and unlock audio.
+5. Keep the page open or install as a PWA for best results.
+
+Limits:
+- Static websites can notify reliably while the page/app is open.
+- True background alarms when fully closed need push notifications with a backend.
+- Browser sound cannot autoplay until the user taps/clicks once.
